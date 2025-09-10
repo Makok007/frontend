@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
 export default function DetectorPage() {
@@ -84,20 +85,29 @@ export default function DetectorPage() {
         </button>
 
         {/* Result Box */}
-        {result && (
-          <div className="mt-6 p-4 border border-white/40 rounded-lg bg-white/30 backdrop-blur-md">
-            <p className="text-lg font-bold text-white drop-shadow-md">
-              ✅ Prediction:{" "}
-              <span className="text-[#00DF82]">{result.prediction}</span>
-            </p>
-            <p className="text-gray-200 mt-2 drop-shadow-sm">
-              Confidence:{" "}
-              <span className="font-semibold text-white">
-                {result.confidence}%
-              </span>
-            </p>
-          </div>
-        )}
+        {/* Result Box + Animation */}
+        <AnimatePresence>
+          {result && (
+            <motion.div
+              key="result-box"
+              initial={{ opacity: 0, y: 20, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.9 }}
+              transition={{ duration: 0.4, ease: "easeOut" }}
+              className="mt-6 p-4 border-2 border-[#00DF82] rounded-lg 
+                         bg-white/70 dark:bg-black/40 backdrop-blur-md"
+            >
+              <p className="text-lg font-bold">
+                ✅ Prediction:{" "}
+                <span className="text-[#00DF82]">{result.prediction}</span>
+              </p>
+              <p className="mt-2">
+                Confidence:{" "}
+                <span className="font-semibold">{result.confidence}%</span>
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Back Button */}
