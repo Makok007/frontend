@@ -2,12 +2,24 @@
 "use client";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { Leaf, Loader2 } from "lucide-react";
 
 export default function DetectorPage() {
   const [file, setFile] = useState<File | null>(null);
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
+  const [bgImage, setBgImage] = useState("");
+
+  // ✅ Random background on mount
+  useEffect(() => {
+    const images = [
+      "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=80",
+      // "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80",
+      // "https://images.unsplash.com/photo-1524594154907-2139c9e2e1e6?auto=format&fit=crop&w=1920&q=80",
+    ];
+    setBgImage(images[Math.floor(Math.random() * images.length)]);
+  }, []);
 
   const handleUpload = async () => {
     if (!file) return alert("Please select an image first!");
@@ -36,23 +48,20 @@ export default function DetectorPage() {
 
   return (
     <main
-      className="relative flex flex-col items-center justify-center min-h-screen bg-cover bg-center"
-      style={{
-        backgroundImage:
-          "url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=80')",
-      }}
+      className="relative flex flex-col items-center justify-center min-h-screen bg-cover bg-center transition-all duration-500"
+      style={{ backgroundImage: `url(${bgImage})` }}
     >
       {/* Overlay */}
-      <div className="absolute inset-0 bg-black/60" />
+      <div className="absolute inset-0 bg-black/60 dark:bg-black/70" />
 
       {/* Content Box - Glassmorphism */}
       <div
         className="relative z-10 p-6 sm:p-8 w-full max-w-md text-center
                    rounded-2xl shadow-2xl border border-white/30
-                   bg-white/20 backdrop-blur-xl"
+                   bg-white/20 dark:bg-black/40 backdrop-blur-xl"
       >
-        <h1 className="text-2xl sm:text-3xl font-extrabold mb-4 text-white drop-shadow-md">
-          🌿 Leaf Disease Detector
+        <h1 className="flex items-center justify-center gap-2 text-2xl sm:text-3xl font-extrabold mb-4 text-white drop-shadow-md">
+          <Leaf className="w-6 h-6 text-[#00DF82]" /> Leaf Disease Detector
         </h1>
         <p className="text-sm text-gray-200 mb-6 drop-shadow-sm">
           Upload a leaf image to detect if it is healthy or diseased.
@@ -77,14 +86,19 @@ export default function DetectorPage() {
         <button
           onClick={handleUpload}
           disabled={!file || loading}
-          className="w-full bg-[#00DF82] text-white font-semibold 
+          className="w-full flex justify-center items-center gap-2 bg-[#00DF82] text-white font-semibold 
                      px-4 py-2 rounded-lg hover:bg-emerald-500 
                      disabled:opacity-50 transition-colors duration-200"
         >
-          {loading ? "Analyzing..." : "Upload & Predict"}
+          {loading ? (
+            <>
+              <Loader2 className="animate-spin w-5 h-5" /> Analyzing...
+            </>
+          ) : (
+            "Upload & Predict"
+          )}
         </button>
 
-        {/* Result Box */}
         {/* Result Box + Animation */}
         <AnimatePresence>
           {result && (
@@ -95,32 +109,42 @@ export default function DetectorPage() {
               exit={{ opacity: 0, y: -20, scale: 0.9 }}
               transition={{ duration: 0.4, ease: "easeOut" }}
               className="mt-6 p-4 border-2 border-[#00DF82] rounded-lg 
-                         bg-white/70 dark:bg-black/40 backdrop-blur-md"
+                         bg-white/70 dark:bg-black/50 backdrop-blur-md"
             >
-              <p className="text-lg font-bold">
+              <p className="text-lg font-bold text-gray-900 dark:text-gray-100">
                 ✅ Prediction:{" "}
                 <span className="text-[#00DF82]">{result.prediction}</span>
               </p>
-              <p className="mt-2">
+              <p className="mt-2 text-gray-800 dark:text-gray-300">
                 Confidence:{" "}
                 <span className="font-semibold">{result.confidence}%</span>
               </p>
+
+              {/* Confidence Bar */}
+              <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 mt-3">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: `${result.confidence}%` }}
+                  transition={{ duration: 0.6, ease: "easeOut" }}
+                  className="h-3 rounded-full bg-gradient-to-r from-[#00DF82] to-emerald-500"
+                />
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
       {/* Back Button */}
-        <div className="mt-6">
-          <Link
-            href="/"
-            className="inline-block bg-white/20 backdrop-blur-md border border-white/30
-                       text-white font-semibold px-4 py-2 rounded-lg 
-                       hover:bg-white/30 transition duration-200"
-          >
-            ⬅ Back to Home
-          </Link>
-        </div>
+      <div className="relative z-10 mt-6">
+        <Link
+          href="/"
+          className="inline-block bg-white/20 backdrop-blur-md border border-white/30
+                     text-white font-semibold px-4 py-2 rounded-lg 
+                     hover:bg-white/30 transition duration-200"
+        >
+          ⬅ Back to Home
+        </Link>
+      </div>
 
       {/* Footer */}
       <p className="relative z-10 text-gray-200 text-xs mt-6 drop-shadow-sm">
