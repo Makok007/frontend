@@ -10,19 +10,29 @@ export default function DetectorPage() {
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [bgImage, setBgImage] = useState("");
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
-  // ✅ Random background on mount
+  // ✅ สุ่มรูปพื้นหลัง
   useEffect(() => {
     const images = [
       "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=80",
-      // "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80",
-      // "https://images.unsplash.com/photo-1524594154907-2139c9e2e1e6?auto=format&fit=crop&w=1920&q=80",
     ];
     setBgImage(images[Math.floor(Math.random() * images.length)]);
   }, []);
 
+  // ✅ แสดงตัวอย่างรูปภาพที่เลือก
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0] || null;
+    setFile(selectedFile);
+    if (selectedFile) {
+      setPreviewUrl(URL.createObjectURL(selectedFile));
+    } else {
+      setPreviewUrl(null);
+    }
+  };
+
   const handleUpload = async () => {
-    if (!file) return alert("Please select an image first!");
+    if (!file) return alert("กรุณาเลือกรูปภาพก่อน!");
 
     const formData = new FormData();
     formData.append("file", file);
@@ -38,9 +48,14 @@ export default function DetectorPage() {
 
       const data = await res.json();
       setResult(data);
+
+      // ✅ ใช้ URL จาก backend (แทน preview เดิม)
+      if (data.image_url) {
+        setPreviewUrl(data.image_url);
+      }
     } catch (error) {
       console.error(error);
-      alert("Error uploading file!");
+      alert("เกิดข้อผิดพลาดในการอัปโหลด!");
     } finally {
       setLoading(false);
     }
@@ -54,25 +69,25 @@ export default function DetectorPage() {
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/60 dark:bg-black/70" />
 
-      {/* Content Box - Glassmorphism */}
+      {/* กล่องเนื้อหา */}
       <div
         className="relative z-10 p-6 sm:p-8 w-full max-w-md text-center
                    rounded-2xl shadow-2xl border border-white/30
                    bg-white/20 dark:bg-black/40 backdrop-blur-xl"
       >
         <h1 className="flex items-center justify-center gap-2 text-2xl sm:text-3xl font-extrabold mb-4 text-white drop-shadow-md">
-          <Leaf className="w-6 h-6 text-[#00DF82]" /> Leaf Disease Detector
+          <Leaf className="w-6 h-6 text-[#00DF82]" /> ตรวจโรคใบพืช
         </h1>
         <p className="text-sm text-gray-200 mb-6 drop-shadow-sm">
-          Upload a leaf image to detect if it is healthy or diseased.
+          อัปโหลดรูปภาพใบพืชเพื่อตรวจสอบว่าเป็นโรคหรือไม่
         </p>
 
-        {/* File Upload */}
+        {/* อัปโหลดไฟล์ */}
         <div className="mb-4">
           <input
             type="file"
             accept="image/*"
-            onChange={(e) => setFile(e.target.files?.[0] || null)}
+            onChange={handleFileChange}
             className="block w-full text-sm text-gray-200 
                        file:mr-4 file:py-2 file:px-4 
                        file:rounded-lg file:border-0 
@@ -82,7 +97,18 @@ export default function DetectorPage() {
           />
         </div>
 
-        {/* Upload Button */}
+        {/* แสดงรูปตัวอย่าง */}
+        {previewUrl && (
+          <div className="mb-4">
+            <img
+              src={previewUrl}
+              alt="Uploaded preview"
+              className="w-full h-48 object-cover rounded-lg shadow-md border"
+            />
+          </div>
+        )}
+
+        {/* ปุ่มอัปโหลด */}
         <button
           onClick={handleUpload}
           disabled={!file || loading}
@@ -92,14 +118,14 @@ export default function DetectorPage() {
         >
           {loading ? (
             <>
-              <Loader2 className="animate-spin w-5 h-5" /> Analyzing...
+              <Loader2 className="animate-spin w-5 h-5" /> กำลังวิเคราะห์...
             </>
           ) : (
-            "Upload & Predict"
+            "อัปโหลด & ทำนาย"
           )}
         </button>
 
-        {/* Result Box + Animation */}
+        {/* กล่องผลลัพธ์ */}
         <AnimatePresence>
           {result && (
             <motion.div
@@ -112,15 +138,15 @@ export default function DetectorPage() {
                          bg-white/70 dark:bg-black/50 backdrop-blur-md"
             >
               <p className="text-lg font-bold text-gray-900 dark:text-gray-100">
-                ✅ Prediction:{" "}
+                ✅ ผลการตรวจ:{" "}
                 <span className="text-[#00DF82]">{result.prediction}</span>
               </p>
               <p className="mt-2 text-gray-800 dark:text-gray-300">
-                Confidence:{" "}
+                ความมั่นใจ:{" "}
                 <span className="font-semibold">{result.confidence}%</span>
               </p>
 
-              {/* Confidence Bar */}
+              {/* แถบความมั่นใจ */}
               <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 mt-3">
                 <motion.div
                   initial={{ width: 0 }}
@@ -134,7 +160,7 @@ export default function DetectorPage() {
         </AnimatePresence>
       </div>
 
-      {/* Back Button */}
+      {/* ปุ่มกลับหน้าแรก */}
       <div className="relative z-10 mt-6">
         <Link
           href="/"
@@ -142,13 +168,13 @@ export default function DetectorPage() {
                      text-white font-semibold px-4 py-2 rounded-lg 
                      hover:bg-white/30 transition duration-200"
         >
-          ⬅ Back to Home
+          ⬅ กลับหน้าหลัก
         </Link>
       </div>
 
       {/* Footer */}
       <p className="relative z-10 text-gray-200 text-xs mt-6 drop-shadow-sm">
-        Made with ❤️ for Leaf Disease Detection
+        สร้างด้วย ❤️ เพื่อระบบตรวจโรคใบพืช
       </p>
     </main>
   );

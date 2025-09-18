@@ -18,14 +18,12 @@ export default function LandingPage() {
 
       {/* Navbar */}
       <nav className="absolute top-0 left-0 w-full flex items-center justify-between px-8 py-4 z-20 backdrop-blur-md ">
-        <h1 className="text-xl font-extrabold tracking-wide">
-          🌿 Leaf Disease
-        </h1>
+        <h1 className="text-xl font-extrabold tracking-wide">🌿 ตรวจโรคใบไม้</h1>
         <div className="hidden sm:flex space-x-8 font-medium">
-          {["Services", "Features", "Guidelines", "About Us"].map((item) => (
+          {["บริการ", "คุณสมบัติ", "แนวทางการใช้", "เกี่ยวกับเรา"].map((item) => (
             <a
               key={item}
-              href={`#${item.toLowerCase().replace(" ", "")}`}
+              href={`#${item}`}
               className="relative group"
             >
               {item}
@@ -37,7 +35,7 @@ export default function LandingPage() {
           href="/detector"
           className="bg-emerald-500 px-4 py-2 rounded-lg font-semibold hover:bg-emerald-400 transition transform hover:scale-105"
         >
-          Try Now
+          เริ่มใช้งาน
         </Link>
       </nav>
 
@@ -49,24 +47,24 @@ export default function LandingPage() {
         className="relative z-10 flex flex-col items-center justify-center text-center px-6 pt-40"
       >
         <h1 className="text-5xl sm:text-7xl font-extrabold">
-          Leaf <span className="text-emerald-400">Disease</span>
+          ระบบ<span className="text-emerald-400">ตรวจโรคใบไม้</span>
         </h1>
         <h2 className="mt-4 text-2xl sm:text-3xl font-semibold">
-          Detection System
+          ด้วยเทคโนโลยี AI
         </h2>
         <p className="mt-6 text-gray-300 max-w-xl mx-auto">
-          Upload a leaf photo to analyze and detect diseases instantly with AI.
+          อัปโหลดภาพใบไม้เพื่อวิเคราะห์และตรวจหาโรคได้ทันทีด้วย AI อัจฉริยะ
         </p>
         <Link
           href="/detector"
           className="mt-8 inline-block bg-emerald-500 px-6 py-3 rounded-xl font-semibold text-lg hover:bg-emerald-400 transition transform hover:scale-110"
         >
-          Get Started
+          ทดลองเลย
         </Link>
       </motion.div>
 
       {/* Services Section */}
-      <section id="services" className="relative z-10 py-20 px-6 w-full">
+      <section id="บริการ" className="relative z-10 py-20 px-6 w-full">
         <div className="max-w-6xl mx-auto text-center">
           <motion.h3
             initial={{ opacity: 0, y: 20 }}
@@ -75,23 +73,23 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-3xl font-bold mb-6"
           >
-            What We Offer
+            สิ่งที่เรามอบให้
           </motion.h3>
           <div className="grid sm:grid-cols-3 gap-8">
             {[
               {
-                title: "Disease Detection",
-                desc: "Identify plant diseases quickly with one photo.",
+                title: "ตรวจโรคพืช",
+                desc: "ตรวจหาโรคใบไม้ได้อย่างรวดเร็วเพียงถ่ายภาพเดียว",
                 icon: <Leaf className="w-10 h-10 text-emerald-400" />,
               },
               {
-                title: "Insights",
-                desc: "Get instant results with prediction confidence.",
+                title: "วิเคราะห์ผล",
+                desc: "แสดงผลลัพธ์พร้อมระดับความมั่นใจ",
                 icon: <BarChart3 className="w-10 h-10 text-emerald-400" />,
               },
               {
-                title: "Global Access",
-                desc: "Use anywhere, on desktop or mobile.",
+                title: "เข้าถึงได้ทุกที่",
+                desc: "ใช้งานได้ทั้งบนคอมพิวเตอร์และมือถือ",
                 icon: <Globe className="w-10 h-10 text-emerald-400" />,
               },
             ].map((service, idx) => (
@@ -116,7 +114,7 @@ export default function LandingPage() {
 
       {/* Features Section */}
       <section
-        id="features"
+        id="คุณสมบัติ"
         className="relative z-10 py-20 px-6 bg-gradient-to-b from-black/80 to-black/60 w-full"
       >
         <div className="max-w-6xl mx-auto text-center">
@@ -127,23 +125,23 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-4xl font-bold mb-12"
           >
-            Features
+            คุณสมบัติเด่น
           </motion.h3>
           <div className="grid sm:grid-cols-3 gap-10">
             {[
               {
-                title: "AI Detection",
-                desc: "Identify plant diseases instantly with AI-powered analysis.",
-                img: "https://images.unsplash.com/photo-1617093727343-3794d7d05f2b?auto=format&fit=crop&w=600&q=80",
+                title: "AI ตรวจโรค",
+                desc: "ตรวจจับโรคใบไม้ได้ทันทีด้วยการประมวลผลจาก AI",
+                img: "AIDetection.png",
               },
               {
-                title: "Confidence Score",
-                desc: "Every result includes accuracy confidence for better decisions.",
+                title: "ความแม่นยำ",
+                desc: "ทุกผลลัพธ์มาพร้อมค่าความมั่นใจในการวิเคราะห์",
                 img: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=600&q=80",
               },
               {
-                title: "Cross-Platform",
-                desc: "Works on both desktop and mobile, anywhere and anytime.",
+                title: "ใช้งานได้ทุกแพลตฟอร์ม",
+                desc: "รองรับทั้งคอมพิวเตอร์และมือถือ ใช้งานได้ทุกที่ทุกเวลา",
                 img: "https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=600&q=80",
               },
             ].map((f, idx) => (
@@ -173,7 +171,7 @@ export default function LandingPage() {
       </section>
 
       {/* Guidelines Section */}
-      <section id="guidelines" className="relative z-10 py-20 px-6 w-full">
+      <section id="แนวทางการใช้" className="relative z-10 py-20 px-6 w-full">
         <div className="max-w-6xl mx-auto">
           <motion.h3
             initial={{ opacity: 0, y: 20 }}
@@ -182,23 +180,23 @@ export default function LandingPage() {
             viewport={{ once: true }}
             className="text-4xl font-bold mb-12 text-center"
           >
-            Image Guidelines
+            แนวทางการถ่ายภาพ
           </motion.h3>
           <div className="grid sm:grid-cols-3 gap-8">
             {[
               {
-                title: "Image Size",
-                desc: "Max resolution 224x224 px",
-                img: "https://images.unsplash.com/photo-1617957741640-d2596d3e3bdf?auto=format&fit=crop&w=600&q=80",
+                title: "ขนาดภาพ",
+                desc: "ใช้ความละเอียดสูงสุด 224x224 px",
+                img: "ImageSize.png",
               },
               {
-                title: "Clear Focus",
-                desc: "Leaf should be centered and visible",
-                img: "https://images.unsplash.com/photo-1599206690034-bc86aa37e9a3?auto=format&fit=crop&w=600&q=80",
+                title: "ชัดเจน",
+                desc: "ใบไม้ควรอยู่ตรงกลางและเห็นชัดเจน",
+                img: "ClearFocus.png",
               },
               {
-                title: "Good Lighting",
-                desc: "Bright, natural light improves accuracy",
+                title: "แสงสว่าง",
+                desc: "แสงธรรมชาติช่วยให้ผลแม่นยำยิ่งขึ้น",
                 img: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=600&q=80",
               },
             ].map((g, idx) => (
@@ -229,7 +227,7 @@ export default function LandingPage() {
 
       {/* About Section */}
       <section
-        id="aboutus"
+        id="เกี่ยวกับเรา"
         className="relative z-10 py-20 px-6 bg-gradient-to-r from-black/90 to-emerald-900/40 w-full"
       >
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
@@ -250,13 +248,13 @@ export default function LandingPage() {
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
           >
-            <h3 className="text-4xl font-bold mb-4">About Us</h3>
+            <h3 className="text-4xl font-bold mb-4">เกี่ยวกับเรา</h3>
             <p className="text-gray-200 leading-relaxed">
-              This project brings together agriculture and AI technology. Our
-              mission is to help farmers detect crop diseases early, improve
-              productivity, and create a sustainable farming future. By
-              combining machine learning and user-friendly design, we make plant
-              health monitoring accessible to everyone.
+              โปรเจกต์นี้นำเทคโนโลยีการเกษตรและ AI มาผสมผสานกัน
+              เป้าหมายของเราคือช่วยเกษตรกรตรวจหาโรคพืชได้เร็วขึ้น
+              เพิ่มผลผลิต และสร้างอนาคตการเกษตรที่ยั่งยืน
+              โดยใช้ Machine Learning ควบคู่กับการออกแบบที่ใช้งานง่าย
+              เพื่อให้ทุกคนเข้าถึงการตรวจสุขภาพพืชได้สะดวก
             </p>
           </motion.div>
         </div>
@@ -264,7 +262,7 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer className="relative z-10 py-8 text-center text-gray-400 text-sm bg-black/90 w-full">
-        © {new Date().getFullYear()} Leaf Disease Detection. Built with ❤️
+        © {new Date().getFullYear()} ระบบตรวจโรคใบไม้. พัฒนาด้วย ❤️
       </footer>
     </main>
   );
