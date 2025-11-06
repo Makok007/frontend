@@ -24,6 +24,10 @@ export default function DetectorPage() {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0] || null;
     setFile(selectedFile);
+
+    // เคลียร์ผลลัพธ์เก่าทุกครั้งที่เลือกไฟล์ใหม่
+    setResult(null);
+
     if (selectedFile) {
       setPreviewUrl(URL.createObjectURL(selectedFile));
     } else {
@@ -41,7 +45,7 @@ export default function DetectorPage() {
     setResult(null);
 
     try {
-      const res = await fetch("http://10.124.79.204:8000/predict", {
+      const res = await fetch("http://localhost:8000/predict", {
         method: "POST",
         body: formData,
       });
@@ -141,9 +145,11 @@ export default function DetectorPage() {
                 ✅ ผลการตรวจ:{" "}
                 <span className="text-[#00DF82]">{result.prediction}</span>
               </p>
-              <p className="mt-2 text-gray-800 dark:text-gray-300">
-                ความมั่นใจ:{" "}
-                <span className="font-semibold">{result.confidence}%</span>
+              <p className="mt-2 text-gray-800 dark:text-gray-300 ">
+                ความเชื่อมั่น:{" "}
+                <span className="font-semibold text-[#00DF82]">
+                  {result.confidence}%
+                </span>
               </p>
 
               {/* แถบความมั่นใจ */}
